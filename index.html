@@ -1,0 +1,54 @@
+<html>
+
+	<head>
+		<title> Rock paper scissor game </title>
+		<style>
+			*{font-size:40px;text-align:center;}
+			body{background-color:azure;}
+			.btn{width:20%;border-radius:30px;}
+		</style>
+
+	</head>
+
+	<body>
+		<h1>Rock paper scissor</h1>
+		<form onsubmit="winner(event)">
+			<input type="submit" name="rock" value="rock" class="btn"/>
+			<input type="submit" name="paper" value="paper" class="btn"/>
+			<input type="submit" name="scissor" value="scissor" class="btn"/>
+		</form>
+		
+		<h2 id="msg"></h2>
+
+	<script>
+
+		function winner(event)
+		{
+			event.preventDefault();
+			let msg = document.getElementById("msg");
+			let user = event.submitter.value;
+		
+			let choices=["rock" ,"paper","scissor"];
+			let computer=choices[Math.floor(Math.random()*choices.length)];
+
+			if(user == "rock" && computer=="rock")
+				msg.innerHTML = user+" "+computer + " its a tie";
+			else if(user == "paper" && computer=="paper")
+				msg.innerHTML = user+" "+computer + " its a tie";
+			else if(user == "scissor" && computer=="scissor")
+				msg.innerHTML = user+" "+computer + " its a tie";
+			else if(user == "rock" && computer=="scissor")
+				msg.innerHTML = user+" "+computer + " user wins";
+			else if(user == "paper" && computer=="rock")
+				msg.innerHTML = user+" "+computer + " user wins";
+			else if(user == "scissor" && computer=="paper")
+				msg.innerHTML = user+" "+computer + " user wins";
+			else
+				msg.innerHTML = user+" "+computer + " computer wins";
+		}
+
+	</script>
+
+	</body>
+
+</html>
